@@ -38,7 +38,7 @@ def main() -> int:
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(files):
             info = zipfile.ZipInfo(f"Daybook/{f}", date_time=(2026, 1, 1, 0, 0, 0))
-            executable = f.startswith("launch/") or f == "launch.py"
+            executable = f in ("Start DayBook.command", "start-daybook.sh", "launch.py")
             info.external_attr = (0o755 if executable else 0o644) << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, subprocess.run(["git", "show", f"HEAD:{f}"], cwd=APP, capture_output=True, check=True).stdout)

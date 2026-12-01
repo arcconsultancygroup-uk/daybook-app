@@ -89,7 +89,9 @@ def main(argv=None) -> int:
         how = starter.prepare_data_dir(data, None)
     print(f"Your Daybook data folder: {data} ({'config ' + how})")
     if found and first_run:
-        print(f"Used your answers from {found}. You can delete that file now; Daybook has copied what it needs.")
+        print("Set up from your answers.")
+        if found.resolve().parent != HERE:
+            print(f"You can delete {found} now; Daybook has copied what it needs.")
 
     if access.Access(data).password_set() is False:
         if sys.stdin.isatty() is False:

@@ -18,7 +18,7 @@ A private, phone-first money journal you open in the morning and close at night.
 
 ## Run it
 
-**Everyday use.** Double-click `launch/Daybook.command` on a Mac (`launch/Daybook.bat` on Windows, `sh launch/daybook.sh` on Linux), or run:
+**Everyday use.** Double-click `Start DayBook` (`Start DayBook.command` on a Mac, `Start DayBook.bat` on Windows; `sh start-daybook.sh` on Linux), or run:
 
 ```bash
 python3 launch.py
@@ -26,7 +26,7 @@ python3 launch.py
 
 The first time, Daybook creates a data folder at `~/Daybook`, asks you to choose a Daybook password, and opens http://127.0.0.1:9410. Use `--data <folder>` for another place. Later runs just open Daybook. Only macOS has been rehearsed end to end; Windows and Linux need Python 3.10 or later and are untested.
 
-**Starter file.** The DayBook website's setup questions save a `daybook-starter.json` on your own device. On the first run Daybook looks for it beside `launch.py` or in your Downloads folder (or pass `--starter <file>`). It reads choices only: your first name, which banks, whose money you look after, your goals and when you check in. From these it sets up accounts, ventures and lanes, your first moves, and which lesson tracks come first. It never reads balances, account numbers or passwords, ignores anything it does not recognise, and never overwrites an existing setup.
+**Set up for you.** When you answer the setup questions on the DayBook website, your browser puts your answers inside the download as `daybook-starter.json`, so the zip arrives ready. They never pass through the website's server. On the first run Daybook reads that file beside `launch.py` (or in your Downloads folder, or pass `--starter <file>`). It reads choices only: your first name, which banks, whose money you look after, your goals and when you check in. From these it sets up accounts, ventures and lanes, your first moves, and which lesson tracks come first. It never reads balances, account numbers or passwords, ignores anything it does not recognise, and never overwrites an existing setup.
 
 **Demo.** `python3 server.py --data example` starts a fictional demo. For your own data, keep the data folder outside this repo.
 
