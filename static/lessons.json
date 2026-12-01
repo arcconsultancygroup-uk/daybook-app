@@ -1,0 +1,210 @@
+[
+ {
+  "id": "uc-taper",
+  "track": "Universal Credit",
+  "title": "The 55% taper",
+  "body": "When you earn, Universal Credit does not stop at once. For every £1 you earn above any work allowance, your UC drops by 55p, so you keep 45p of each extra pound plus the pay itself.",
+  "q": "You earn an extra £100 in an assessment period and have no work allowance. Roughly how much does your UC fall?",
+  "options": [
+   "£100",
+   "£55",
+   "£20"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "uc-self-employed",
+  "track": "Universal Credit",
+  "title": "Reporting self-employed money",
+  "body": "As a sole trader on UC you report money in and business costs for each monthly assessment period, in your journal. Profit, not takings, is what counts. Fees and hire payouts from every sole-trade venture belong in that report.",
+  "q": "What counts as your self-employed earnings for UC?",
+  "options": [
+   "Everything paid in",
+   "Money in minus allowable business costs",
+   "Only invoices over £100"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "tax-allowable",
+  "track": "Tax",
+  "title": "Allowable expenses",
+  "body": "A business cost is allowable when it is spent wholly and exclusively for the business. Mixed costs, like a phone used for both, are split by the business share. Getting this right lowers both tax and, on UC, the profit you report.",
+  "q": "Which of these is allowable for an equipment hire business?",
+  "options": [
+   "A replacement battery for hire kit",
+   "Your weekly food shop",
+   "A gift for a friend"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "dd-vs-so",
+  "track": "Bookkeeping",
+  "title": "Direct debit or standing order",
+  "body": "A standing order is a fixed payment you set and control. A direct debit is collected by the company, can change in amount, and is covered by the Direct Debit Guarantee if a payment is taken in error. Both fail if the account is short on the day.",
+  "q": "Which one can the company change the amount of?",
+  "options": [
+   "Standing order",
+   "Direct debit",
+   "Neither"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "failed-payments",
+  "track": "Bookkeeping",
+  "title": "Why a failed payment costs more than its amount",
+  "body": "A payment that bounces can lapse something you need, such as insurance cover that ends when its direct debit fails. Knowing what is due before the day is the cheapest protection there is. The Today screen shows what leaves in the next ten days.",
+  "q": "What is the best defence against a failed payment?",
+  "options": [
+   "Checking what is due before it leaves",
+   "Hoping the bank lets it through",
+   "Cancelling every direct debit"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "reconcile",
+  "track": "Bookkeeping",
+  "title": "What reconciling proves",
+  "body": "Reconciling means your checked records, plus the opening balance, equal the closing balance on the statement. At zero difference you know nothing is missing or counted twice. It is the bookkeeper's full stop.",
+  "q": "Your checked balance is £5 lower than the statement. What does that suggest?",
+  "options": [
+   "A £5 payment in is not checked, or a £5 payment out is counted twice",
+   "The bank is wrong",
+   "Nothing; small gaps do not matter"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "pots",
+  "track": "Bookkeeping",
+  "title": "Pots before spending",
+  "body": "Money for a known bill is safest moved aside the day it arrives. A pot for tax, one for bills and one for each venture keeps everyday spending honest. The balance you see is then the money you can actually use.",
+  "q": "Your income lands on the 24th and a fixed bill leaves on the 26th. When is the best time to set the bill money aside?",
+  "options": [
+   "On the 24th, when the income lands",
+   "On the 26th",
+   "After the weekend"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "priority-debts",
+  "track": "Debt rights",
+  "title": "Priority debts come first",
+  "body": "Priority debts are those with the hardest consequences: council tax, energy, rent, court fines and child maintenance. They can lead to enforcement agents, disconnection or court. Credit cards, loans and overdrafts are non-priority, however loudly they ask.",
+  "q": "Which is a priority debt?",
+  "options": [
+   "Council tax arrears",
+   "A credit card",
+   "A catalogue account"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "conc7",
+  "track": "Debt rights",
+  "title": "Forbearance",
+  "body": "Lenders regulated by the FCA must treat customers in financial difficulty with forbearance. That can mean freezing interest and charges, accepting reduced payments, or pausing collection. You ask in writing and keep a copy.",
+  "q": "Who does the forbearance rule bind?",
+  "options": [
+   "FCA-regulated lenders",
+   "Only councils",
+   "Nobody; it is optional"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "s77-78",
+  "track": "Debt rights",
+  "title": "Ask them to prove it",
+  "body": "Under the Consumer Credit Act you can request a copy of your credit agreement for £1: section 77 for loans, section 78 for cards and running credit. While the lender is in default of the request it cannot enforce the agreement. It does not wipe the debt, but it makes them show their working.",
+  "q": "What does a section 78 request cost?",
+  "options": [
+   "Nothing",
+   "£1",
+   "£25"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "breathing-space",
+  "track": "Debt rights",
+  "title": "Breathing Space",
+  "body": "Breathing Space gives 60 days in which most creditors must pause interest, charges and enforcement. Only an approved debt adviser can start it, and it is free. Court fines, child maintenance and student loans are not covered.",
+  "q": "Who can start Breathing Space for you?",
+  "options": [
+   "Any creditor",
+   "An approved debt adviser",
+   "You, online, on your own"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "dro",
+  "track": "Debt rights",
+  "title": "Debt Relief Order",
+  "body": "A Debt Relief Order freezes qualifying debts for 12 months and then writes them off. You apply through an approved adviser, with debts under £50,000, little spare income and few assets. It sits on your credit file for six years.",
+  "q": "How long are debts frozen before a DRO writes them off?",
+  "options": [
+   "3 months",
+   "12 months",
+   "6 years"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "statute-barred",
+  "track": "Debt rights",
+  "title": "Statute barred debts",
+  "body": "In England and Wales most unsecured debts become statute barred if there has been no payment and no written acknowledgement for six years. The creditor can no longer win a court claim for it. A single payment or a signed letter can restart the clock, so check before you pay.",
+  "q": "What can restart the six-year clock?",
+  "options": [
+   "A payment or written acknowledgement",
+   "A phone call you did not answer",
+   "Moving house"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "payday-effect",
+  "track": "Behaviour",
+  "title": "The payday pull",
+  "body": "Most people spend fastest just after money lands. The Analysis tab measures how much of your own spending falls in the week after payday. Planning the first three days after payday protects the rest of the month.",
+  "q": "Which habit softens the payday pull?",
+  "options": [
+   "Move bill money aside before spending",
+   "Spend first, then check",
+   "Avoid looking at the balance"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "small-spends",
+  "track": "Behaviour",
+  "title": "Small spends, big total",
+  "body": "Payments under £5 feel like nothing, but they add up by frequency. Counting visits often says more than counting pounds. The Analysis tab shows both.",
+  "q": "Eighteen visits at about £1.90 each comes to roughly",
+  "options": [
+   "£18",
+   "£34",
+   "£90"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "saving-basics",
+  "track": "Saving and investing basics",
+  "title": "Buffer before growth",
+  "body": "A small cash buffer comes before any investing, so a bill never forces a sale or a loan. Investing carries risk and the value can fall. This app teaches concepts; it does not recommend investments.",
+  "q": "What usually comes first?",
+  "options": [
+   "A cash buffer for bills",
+   "Buying shares",
+   "Crypto"
+  ],
+  "answer": 0
+ }
+]

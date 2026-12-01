@@ -1,0 +1,34 @@
+{
+  "_note": "Example Daybook config. Fictional data (UNVERIFIED MOCK) for trying the app. Copy this folder somewhere private, edit it, and run: python3 server.py --data <that folder>",
+  "owner_name": "Sam",
+  "own_names": ["Sam Example", "S Example"],
+  "letters_note": "",
+  "ventures": [
+    {"id": "you", "name": "Personal", "owner": "you", "note": "Everyday money"},
+    {"id": "studio", "name": "Studio", "owner": "sole", "note": "Sole trade"},
+    {"id": "coop", "name": "Neighbourhood Co", "owner": "company", "note": "A company; its money is its own"}
+  ],
+  "lanes": [
+    {"id": "personal", "venture": "you", "name": "Everyday", "rail": "Cards and bank"},
+    {"id": "transfer", "venture": "you", "name": "Moving my own money", "rail": "Between own accounts"},
+    {"id": "debt", "venture": "you", "name": "Debt payments", "rail": "Standing orders"},
+    {"id": "studio-work", "venture": "studio", "name": "Client work", "rail": "Invoice"},
+    {"id": "coop-sales", "venture": "coop", "name": "Sales", "rail": "Card reader"}
+  ],
+  "accounts": [
+    {"id": "current", "name": "Current account", "owner": "you", "venture": "you", "provider": "Lloyds", "default_lane": "personal",
+     "baseline": {"pence": 25000, "date": "2026-11-01", "src": "Example figure"}},
+    {"id": "studio-acc", "name": "Studio account", "owner": "you", "venture": "studio", "provider": "Monzo", "default_lane": "studio-work"},
+    {"id": "coop-acc", "name": "Co account", "owner": "company", "venture": "coop", "provider": "Tide", "default_lane": "coop-sales"}
+  ],
+  "student_loan_pence": 0,
+  "debts": [
+    {"c": "Example Card", "b": 120000, "kind": "Consumer credit", "cover": "yes", "lever": "Ask for a copy of the agreement (s78, £1)."},
+    {"c": "Example Energy", "b": 30000, "kind": "Priority", "cover": "yes", "lever": "Ask about ability to pay."}
+  ],
+  "moves": [{"id": "m1", "t": "Import your first statement", "d": "Any CSV from your bank app.", "xp": 20}],
+  "due": [{"label": "Rent", "day": 1, "pence": -60000, "account": "current"}],
+  "dro_limits": {"debt_pence": 5000000, "spare_pence": 7500, "assets_pence": 200000, "car_pence": 400000},
+  "blueprint_inflows": [{"id": "pay", "name": "Pay", "account": "Current account", "match": "SALARY|WAGES"}],
+  "simulators": [{"title": "Month planner", "desc": "Will every payment this month land?", "stage": "Planned"}]
+}

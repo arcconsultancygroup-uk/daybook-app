@@ -1,0 +1,326 @@
+:root{
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  --brand:#173653;--brand-ink:#ffffff;--brand-wash:#edf1f6;--brand-rule:#ccd6e2;--brand-highlight:#b9cbe4;
+  --forecast:#315a91;--forecast-wash:#e8eff9;--card-light:#ffffffad;
+  --daybook-paper:#f9f8f5;--daybook-surface:#ffffff;--daybook-raised:#efeeea;
+  --daybook-ink:#23262b;--daybook-muted:#575c64;--daybook-line:#deddd7;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --brand:#b7cbea;--brand-ink:#1a2230;--brand-wash:#292e36;--brand-rule:#505863;
+    --forecast:#a6c7fa;--forecast-wash:#2d3440;--card-light:#ffffff12;
+    --daybook-paper:#19191b;--daybook-surface:#232325;--daybook-raised:#2e2e31;
+    --daybook-ink:#f2f0ec;--daybook-muted:#c3c0bb;--daybook-line:#47474a;
+  }
+}
+:root[data-theme="dark"]{
+  --brand:#b7cbea;--brand-ink:#1a2230;--brand-wash:#292e36;--brand-rule:#505863;
+  --forecast:#a6c7fa;--forecast-wash:#2d3440;--card-light:#ffffff12;
+  --daybook-paper:#19191b;--daybook-surface:#232325;--daybook-raised:#2e2e31;
+  --daybook-ink:#f2f0ec;--daybook-muted:#c3c0bb;--daybook-line:#47474a;
+}
+.daybook-brand{display:flex;align-items:center;gap:8px;color:var(--brand);font-weight:760;letter-spacing:-.025em}
+.daybook-mark{
+  display:grid;place-items:center;width:29px;height:29px;border-radius:8px;flex:none;
+  background:var(--brand);color:var(--brand-ink);
+}
+.daybook-mark svg{width:18px;height:18px}
+.daybook-app{
+  --bg:var(--daybook-paper);--surface:var(--daybook-surface);--surface2:var(--daybook-raised);
+  --ink:var(--daybook-ink);--muted:var(--daybook-muted);--line:var(--daybook-line);
+}
+.daybook-app .top{display:block;border-bottom:1px solid var(--line);padding-bottom:9px}
+.masthead,.page-heading{max-width:948px;margin-inline:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.masthead .topbtns{align-items:center;gap:5px}
+.masthead .iconbtn{min-width:44px;height:44px;padding-inline:10px}
+.masthead .profile-badge{padding:0;background:var(--brand-wash);border-color:var(--brand-rule);color:var(--brand);font-weight:800}
+.page-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:7px}
+.daybook-app .top h1{font:700 24px/1.18 var(--display);letter-spacing:-.02em}
+.page-heading .sub{text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daybook-app main{padding-top:14px}
+.daybook-app nav.tabs button[aria-selected="true"]{background:var(--brand-wash);color:var(--brand);font-weight:750}
+.daybook-app nav.tabs button[aria-selected="true"]::after{
+  content:"";position:absolute;inset:0 25% auto;height:2px;border-radius:2px;background:var(--brand)
+}
+.daybook-app .card,.signin-page .panel{box-shadow:inset 0 1px 0 var(--card-light)}
+.daybook-app .hero{
+  background:var(--brand-wash);color:var(--ink);border:1px solid var(--brand-rule);
+  box-shadow:inset 0 1px 0 var(--card-light);
+  --greeting-track:color-mix(in srgb,var(--brand) 25%,var(--surface))
+}
+.daybook-app .hero .sub{color:var(--muted)}
+.daybook-app :where(button,a,select,input,summary,textarea):focus-visible{outline:2px solid var(--forecast);outline-offset:2px}
+#v-analysis .analysis-segments{grid-template-columns:repeat(6,minmax(0,1fr))}
+#v-analysis .analysis-segments button{min-height:44px;padding-inline:4px}
+@media(max-width:370px){
+  .masthead .topbtns{gap:2px}
+  .masthead #importBtn span{display:none}
+}
+.profile-identity{display:grid;grid-template-columns:54px minmax(0,1fr);gap:13px;align-items:center;margin-bottom:14px}
+.profile-avatar{
+  border-radius:50%;height:54px;display:grid;place-items:center;overflow:hidden;
+  background:var(--brand-wash);color:var(--brand);font-weight:750;font-size:20px
+}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-identity h2{margin:0;font:700 24px/1.12 var(--display);overflow-wrap:anywhere}
+.profile-identity p{margin:3px 0 0}
+.profile-list .profile-details{border-top:1px solid var(--line)}
+.profile-list .profile-details summary{border:0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.profile-details summary::after{content:"+";margin-left:auto;color:var(--brand);font-size:17px}
+.profile-details[open] summary::after{content:"−"}
+.profile-count{color:var(--muted);font-variant-numeric:tabular-nums}
+.profile-list .profile-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.profile-list .profile-footer a{display:flex;align-items:center;justify-content:center}
+.profile-list .profile-footer button{color:var(--bad);background:var(--surface);border:1px solid var(--line)}
+.profile-list .profile-detail-body{padding:0 1px 8px}
+.profile-detail-body .field input[type=file]{padding-block:8px}
+.profile-detail-body .profile-record{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding-block:3px}
+.profile-record small{color:var(--muted)}
+
+.plan-segments{grid-template-columns:1fr 1fr}
+.plan-segments button{min-height:44px}
+.plan-tool-group{margin:18px 0 22px}
+.plan-tool-group h2,.plan-workspace>h2{margin:0;font:700 26px/1.14 var(--display);letter-spacing:-.025em}
+.plan-workspace>.lede{margin:6px 0 16px;color:var(--muted);font-size:14px}
+.plan-tool-group h2{font-size:20px;margin-bottom:10px}
+.plan-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plan-card{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-content:center;
+  width:100%;margin:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:100px;
+  border-inline-start:2px solid var(--brand-rule)
+}
+.plan-mark{
+  grid-row:span 2;align-self:center;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;
+  color:var(--brand);background:var(--brand-wash);font:650 20px/1 var(--display)
+}
+.plan-card-title{grid-column:2;font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.plan-card-description{grid-column:2;color:var(--muted);font-size:13px;line-height:1.35}
+.plan-card-open{grid-column:3;grid-row:1 / span 2;align-self:center;color:var(--brand);font-size:19px}
+.plan-card:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand-wash) 30%,var(--surface))}
+.plan-back{min-height:44px;margin-block:1px 12px}
+.plan-workspace{padding:clamp(14px,3vw,24px)}
+.plan-workspace .planner-result{border-color:var(--brand-rule);background:var(--brand-wash)}
+.plan-workspace .field input,.plan-workspace .field select{width:100%;min-height:44px}
+.plan-frame{display:block;width:100%;height:72svh;border:0;background:var(--surface)}
+@media(max-width:620px){.plan-tools{grid-template-columns:minmax(0,1fr)}.plan-card{min-height:82px}}
+@media(min-width:900px){.daybook-app nav.tabs{overflow:hidden}}
+
+.period-windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.period-window{border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface2)}
+.period-window summary{min-height:44px;padding:9px 0;cursor:pointer}
+.period-window summary>span{display:block}
+.coverage-account{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.coverage-account div>span{display:block}
+.coverage-account .chip,.budget-comparison .chip{min-height:44px}
+.comparison-status{border-left:2px solid var(--warn);padding-left:8px}
+.budget-actual-table{width:100%;border-collapse:collapse;font-size:13px}
+.budget-actual-table th,.budget-actual-table td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.budget-actual-table th{text-align:left}
+.budget-actual-table th:not(:first-child),.budget-actual-table td{text-align:right}
+.budget-actual-table td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.budget-actual-table td small{display:block;color:var(--muted);white-space:normal}
+@media(max-width:540px){.period-windows{grid-template-columns:minmax(0,1fr)}}
+
+.map-segments{grid-template-columns:repeat(5,minmax(0,1fr))}
+.map-segments button{min-height:44px;padding-inline:3px}
+@media(max-width:520px){#v-analysis .analysis-segments{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.inventory-register>div:first-child,.inventory-register+.card>div:first-child{margin-bottom:10px}
+.inventory-filters,.inventory-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.inventory-search{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.inventory-search input,.inventory-filters select{width:100%;min-height:44px}.inventory-search .chip{min-height:44px;margin-bottom:10px}
+.inventory-group{border-block-start:1px solid var(--line)}
+.inventory-group>summary{min-height:44px;align-content:center;cursor:pointer;font-weight:700}
+.inventory-group>summary small{margin-inline-start:8px;color:var(--muted)}
+.inventory-item,.inventory-metric{font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.inventory-item{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px;border:0;border-block-start:1px solid var(--line);background:var(--surface)}
+.inventory-item span{min-width:0;overflow-wrap:anywhere}
+.inventory-item>span+span{text-align:right}
+.inventory-item small,.inventory-history small{display:block;color:var(--muted)}
+.inventory-state{font-size:12px;color:var(--brand)}.inventory-state.attention{color:var(--warn)}
+.inventory-actions{display:flex;flex-wrap:wrap;gap:8px}
+.inventory-metadata{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;font-size:14px}
+.inventory-metadata dt{color:var(--muted)}.inventory-metadata dd{margin:0;overflow-wrap:anywhere}
+.inventory-history{list-style:none;padding:0}.inventory-history li{padding:8px 0;border-block-start:1px solid var(--line);overflow-wrap:anywhere}
+.inventory-members{border:1px solid var(--line);margin-block:12px;padding:8px 12px}.inventory-members .move{min-height:44px}
+.inventory-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:12px}
+.inventory-metric{display:grid;gap:2px;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.inventory-metric span{font-size:13px}.inventory-metric strong{font-size:20px;color:var(--brand)}
+.inventory-value{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:12px;border-radius:10px;background:var(--brand-wash)}
+
+.inventory-summary td .chip,#inventorySelection{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+#inventoryAdd,#inventoryAddBundle{min-height:44px}
+
+/* The private ledger shares the pilot's paper, ink and open-book identity. */
+.daybook-app {
+  --section-face: Newsreader, Georgia, serif;
+  --ink2: color-mix(in srgb, var(--ink) 76%, var(--daybook-muted));
+  --radius: 16px;
+}
+.daybook-brand { color: var(--daybook-ink); }
+img.daybook-mark { display: block; width: 34px; height: 34px; background: transparent; }
+.desktop-identity { display: none; }
+.daybook-app .top { padding-bottom: 12px; }
+.daybook-app .page-heading { margin-top: 13px; }
+.daybook-app .top h1 {
+  font: 400 clamp(30px, 4.3vw, 52px)/1.07 var(--section-face);
+  letter-spacing: -.045em;
+}
+.daybook-app .page-heading .sub { font-size: 13px; }
+.daybook-app main { padding-top: 18px; }
+.daybook-app .card h2 { letter-spacing: -.015em; }
+.daybook-app .hero {
+  background: var(--surface);
+  border-color: var(--line);
+  padding: clamp(16px, 3vw, 25px);
+}
+.daybook-app .hero h2 { font-family: var(--section-face); font-weight: 400; letter-spacing: -.035em; }
+.daybook-app .seg { border: 1px solid var(--line); }
+.daybook-app .seg button { min-height: 44px; }
+.daybook-app .seg button[aria-pressed="true"], .daybook-app .chip[aria-pressed="true"] {
+  background: var(--section-wash, var(--brand-wash));
+  color: var(--section-accent, var(--brand));
+}
+.daybook-app .chip[aria-pressed="true"] { border-color: var(--brand-rule); }
+.daybook-app .btn:not(.ghost):not(.good):not(.warn) { background: var(--brand); color: var(--brand-ink); }
+.daybook-app .masthead #importBtn { background: var(--brand-wash); color: var(--brand); border-color: var(--brand-rule); }
+@media (hover: none) {
+  .daybook-app .chips .chip, .daybook-app .check, .daybook-app .flagbtn { min-height: 44px; }
+  .daybook-app .check, .daybook-app .flagbtn { min-width: 44px; }
+}
+@media (min-width: 1160px) {
+  .daybook-app { --rail-width: 208px; padding: 0 0 42px var(--rail-width); }
+  .daybook-app .top { padding-inline: 25px; }
+  .daybook-app .masthead { justify-content: flex-end; }
+  .daybook-app .masthead .daybook-brand { display: none; }
+  .daybook-app .masthead, .daybook-app .page-heading { max-width: 1030px; }
+  .daybook-app main { max-width: 1080px; padding-inline: 25px; }
+  .desktop-identity {
+    position: fixed; display: grid; gap: 7px; inset: 0 auto 0 0; z-index: 6;
+    width: var(--rail-width); height: 100svh; align-content: start; padding: 27px 23px;
+    background: var(--surface2); border-right: 1px solid var(--line);
+  }
+  .desktop-identity .daybook-brand { font-size: 19px; }
+  .desktop-identity > span { padding-left: 2px; font-size: 12px; color: var(--muted); }
+  .daybook-app nav.tabs {
+    inset: 125px auto auto 0; transform: none; width: var(--rail-width);
+    max-width: none; padding: 0 15px; grid-template-columns: 1fr; gap: 5px;
+    border: 0; border-radius: 0; background: transparent; backdrop-filter: none; overflow: visible;
+  }
+  .daybook-app nav.tabs button {
+    height: 46px; align-items: center; flex-direction: row; justify-content: flex-start;
+    gap: 12px; padding: 0 12px; border-radius: 9px; font-size: 14px;
+  }
+  .daybook-app nav.tabs button svg { width: 20px; height: 20px; transform: none; }
+  .daybook-app nav.tabs button[aria-selected="true"]::after { display: none; }
+  .daybook-app nav.tabs .badge { position: static; margin-left: auto; }
+}
+
+.daybook-app #v-today .hero .greeting {
+  font: 400 clamp(30px, 4.3vw, 47px)/1.08 var(--section-face);
+  letter-spacing: -.045em;
+  margin-top: 4px;
+}
+
+.daybook-lockup {
+  display: block; width: 110px; height: 23px; flex: none;
+  background: var(--brand);
+  mask: url("/static/daybook-lockup.svg") left center / contain no-repeat;
+  forced-color-adjust: none;
+}
+.access-context .daybook-lockup { width: 154px; height: 32px; }
+.daybook-app .hero .sub { font-variant-numeric: tabular-nums; }
+.daybook-app .step .stepn { background: var(--brand-wash); color: var(--brand); }
+.daybook-app :where(button,a,select,input,summary,textarea):focus-visible { outline-color: var(--brand-interaction); }
+:root { --brand-interaction: #345fa9; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --brand-interaction: #b7cbea; }
+}
+:root[data-theme="dark"] { --brand-interaction: #b7cbea; }
+
+@media (min-width: 1160px) {
+  .desktop-identity {
+    background: var(--daybook-raised);
+    border-right: 1px solid var(--line);
+  }
+  .desktop-identity .daybook-lockup { width: 146px; height: 30px; }
+  .desktop-identity > span { color: var(--muted); }
+}
+@media (forced-colors: active) {
+  .daybook-lockup { background: CanvasText; }
+}
+
+.daybook-app #v-today .hero .week {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 14px;
+}
+.daybook-app #v-today .hero .wd {
+  display: grid; place-items: center; align-content: center; gap: 1px; min-width: 0;
+  padding: 5px 1px; border: 1px solid var(--brand-rule); border-radius: 8px;
+  background: color-mix(in srgb, var(--daybook-surface) 70%, transparent);
+  color: var(--ink); font-size: 10px;
+}
+.daybook-app #v-today .hero .wd b { font-size: 13px; font-variant-numeric: tabular-nums; }
+.daybook-app #v-today .hero .wd svg { width: 13px; height: 13px; }
+.daybook-app #v-today .hero .wd.current-day { border-color: var(--brand-interaction); color: var(--brand-interaction); }
+.today-summary > h2 { font: 500 24px/1.15 var(--section-face); margin: 0 0 10px; letter-spacing: -.02em; }
+@media (min-width: 1160px) {
+  .today-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+  .today-summary { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .today-summary .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-summary .kpi { min-width: 0; }
+  .today-summary .kpi .v { font-size: clamp(18px, 2vw, 25px); }
+  .daybook-app #v-today .hero .wd { grid-template-columns: 1fr auto; justify-items: start; padding: 7px 9px; }
+  .daybook-app #v-today .hero .wd svg { grid-area: 1 / 2 / 3; }
+}
+
+/* Section colour belongs to navigation and selection, independently of money's status colours. */
+:root {
+  color-scheme: light;
+  --today-accent:#86540f; --review-accent:#4e598e; --map-accent:#21665d;
+  --debts-accent:#8c4841; --analysis-accent:#724a78; --plan-accent:#526239;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --today-accent:#e7bb78; --review-accent:#b5bff1; --map-accent:#8ed0c2;
+    --debts-accent:#f0aaa0; --analysis-accent:#dcb1e5; --plan-accent:#c1ce9b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --today-accent:#e7bb78; --review-accent:#b5bff1; --map-accent:#8ed0c2;
+  --debts-accent:#f0aaa0; --analysis-accent:#dcb1e5; --plan-accent:#c1ce9b;
+}
+.daybook-app[data-section="today"], .daybook-app .tabs [data-v="today"] { --section-accent:var(--today-accent); }
+.daybook-app[data-section="review"], .daybook-app .tabs [data-v="review"] { --section-accent:var(--review-accent); }
+.daybook-app[data-section="ventures"], .daybook-app .tabs [data-v="ventures"] { --section-accent:var(--map-accent); }
+.daybook-app[data-section="debts"], .daybook-app .tabs [data-v="debts"] { --section-accent:var(--debts-accent); }
+.daybook-app[data-section="analysis"], .daybook-app .tabs [data-v="analysis"] { --section-accent:var(--analysis-accent); }
+.daybook-app[data-section="plan"], .daybook-app .tabs [data-v="plan"] { --section-accent:var(--plan-accent); }
+.daybook-app, .daybook-app nav.tabs button {
+  --section-wash: color-mix(in srgb, var(--section-accent) 11%, var(--surface));
+}
+.daybook-app nav.tabs button svg { color: var(--section-accent); }
+.daybook-app nav.tabs button[aria-selected="true"] { background: var(--section-wash); color: var(--section-accent); }
+.daybook-app nav.tabs button[aria-selected="true"]::after { background: var(--section-accent); }
+.daybook-app .top h1 { display: flex; align-items: center; gap: .23em; }
+.daybook-app .top h1::before {
+  content: ""; flex: none; width: 4px; height: .65em; border-radius: 3px; background: var(--section-accent);
+}
+.daybook-app .hero .wd.current-day { border-color: var(--section-accent); color: var(--section-accent); }
+.daybook-app #v-today .hero .wd { border-color: var(--line); }
+.daybook-app #v-today .hero .wd.current-day { border-color: var(--section-accent); background: var(--section-wash); }
+.daybook-app .step .stepn, .daybook-app .plan-mark {
+  background: var(--section-wash); color: var(--section-accent);
+}
+.daybook-app .plan-card { border-inline-start-color: var(--section-accent); }
+@media (min-width: 1160px) {
+  .daybook-app nav.tabs button:hover { background: var(--section-wash); }
+  .daybook-app nav.tabs button[aria-selected="true"]::after {
+    display: block; inset: 9px auto 9px 0; width: 3px; height: auto;
+  }
+}
+:root { background: var(--daybook-paper); }
+.daybook-app { min-height: 100svh; }
+.daybook-app #v-today .hero .wd.current-day { color: var(--section-accent); }

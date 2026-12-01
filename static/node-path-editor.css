@@ -1,0 +1,8 @@
+node-path-editor{display:block;margin:10px 0}
+.path-edit-list{list-style:none;padding:0;margin:0 0 10px}
+.path-edit-node{position:relative;border-inline-start:3px solid var(--accent);padding:8px 10px;background:var(--surface2);border-radius:5px 10px 10px 5px;margin:0 0 20px}
+.path-edit-node .field{margin:0}
+.path-edit-node + .path-edit-node::before{content:"↓";position:absolute;top:-20px;left:10px;color:var(--accent);font-weight:700}
+.path-node-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:5px}
+.path-node-actions button:disabled{opacity:.4;cursor:default}
+.path-drag{cursor:grab;color:var(--ink2);padding:4px}

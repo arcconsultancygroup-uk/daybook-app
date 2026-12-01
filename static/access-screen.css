@@ -1,0 +1,80 @@
+:root {
+  --access-display: Newsreader, Georgia, serif;
+  --access-paper: var(--daybook-paper, #f8f5ec);
+  --access-card: var(--daybook-surface, #fffdf6);
+  --access-ink: var(--daybook-ink, #173653);
+  --access-muted: var(--daybook-muted, #465971);
+  --access-rule: var(--daybook-line, #cbd5e3);
+  --access-accent: var(--brand, #173653);
+  --access-wash: var(--brand-wash, #e4ecfa);
+  --access-highlight: var(--brand-highlight, #b5cff0);
+}
+body.access-page {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4.8vw, 4rem);
+  background: var(--access-paper);
+  color: var(--access-ink);
+}
+.access-page main.access-layout {
+  width: min(100%, 960px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+}
+.access-context {
+  min-width: 0;
+  padding: clamp(1.3rem, 3.2vw, 2.4rem);
+  border: 1px solid var(--access-rule);
+  border-radius: 26px 26px 13px 13px;
+  background: repeating-linear-gradient(9deg, transparent 0 16px, color-mix(in srgb, var(--access-accent) 8%, transparent) 17px 18px), var(--access-wash);
+}
+.access-context .daybook-brand, .access-context .brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--access-ink);
+  font: 760 1.17rem/1.2 system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+.access-context .daybook-mark { width: 42px; height: 42px; }
+.access-context .access-label {
+  margin: clamp(2.2rem, 4.5vw, 4.2rem) 0 .6rem;
+  color: var(--access-accent);
+  font: .78rem/1.4 ui-monospace, monospace;
+}
+.access-context .access-display {
+  margin: 0 0 1.2rem;
+  color: var(--access-ink);
+  font: 400 clamp(2.6rem, 5.1vw, 4.9rem)/.99 var(--access-display);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.access-context .access-display em {
+  color: var(--access-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--access-highlight);
+  text-decoration-thickness: .1em;
+  text-underline-offset: .035em;
+}
+.access-context .access-copy { max-width: 24rem; margin: 0; color: var(--access-muted); font-size: .94rem; }
+.access-page .panel {
+  min-width: 0;
+  padding: clamp(1.1rem, 3.3vw, 2.2rem);
+  border: 1px solid var(--access-rule);
+  border-radius: 18px;
+  background: var(--access-card);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--access-wash) 72%, transparent);
+}
+.access-page .panel h1 { margin: 0 0 .75rem; font: 400 clamp(2.1rem, 4.5vw, 3.15rem)/1.04 var(--access-display); letter-spacing: -.04em; }
+.access-page .panel p { color: var(--access-muted); }
+.access-page .field input, .access-page .field select { border-color: color-mix(in srgb, var(--access-muted) 54%, var(--access-rule)); }
+@media (max-width: 700px) {
+  .access-page main.access-layout { width: min(100%, 460px); grid-template-columns: 1fr; gap: 1.2rem; }
+  .access-context { padding: 1rem 1.2rem 1.2rem; }
+  .access-context .access-label { margin-top: 1.15rem; }
+  .access-context .access-display { margin-bottom: .65rem; }
+}

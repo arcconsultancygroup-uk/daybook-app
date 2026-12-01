@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
+<title>DayBook · Sign in</title>
+<link rel="stylesheet" href="/static/daybook.css">
+<link rel="icon" href="/static/daybook-mark.svg">
+<style>
+:root{color-scheme:light dark;--paper:var(--daybook-paper,#f6f3ed);--sheet:var(--daybook-surface,#fffdf8);--ink:var(--daybook-ink,#262b25);--muted:var(--daybook-muted,#595e55);--line:var(--daybook-line,#dcdcd0);--accent:var(--brand,#245849);--on:var(--brand-ink,#fffdf6);--focus:var(--forecast,#315a91)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:22px}
+main{width:min(100%,420px)}.signin-page .daybook-brand{margin-bottom:16px;font-size:19px}.panel{padding:clamp(22px,5vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--sheet)}
+h1{font:500 clamp(32px,7vw,41px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0 0 16px}p{color:var(--muted);margin:0 0 18px}.field{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:650}button,a.button,input,select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:9px;min-height:46px;padding:9px 13px;color:var(--ink);background:var(--sheet)}input,select{width:100%}button,a.button{display:block;text-align:center;width:100%;cursor:pointer;font-weight:650}button.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}button:disabled{opacity:.65}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}a{color:inherit}form,.stack{display:grid;gap:12px}.rule{margin:20px 0;border:0;border-top:1px solid var(--line)}#message{margin:12px 0 0;overflow-wrap:anywhere;font-size:14px}#message:empty{display:none}summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}details form,details .stack{margin:8px 0 15px}#back{margin-top:18px;background:transparent}
+</style>
+<link rel="stylesheet" href="/static/access-screen.css">
+</head>
+<body class="signin-page access-page"><main class="access-layout">
+<div class="access-context">
+  <div class="daybook-brand"><span class="daybook-lockup" role="img" aria-label="DayBook"></span></div>
+  <p class="access-label">Private ledger</p>
+  <p class="access-display">A place for <em>your money.</em></p>
+  <p class="access-copy">Review what came in, what went out and what needs your attention. Your ledger stays on the computer running DayBook.</p>
+</div>
+<section class="panel"><h1 id="title">Sign in</h1>
+<div id="login" hidden>
+<p id="intro">Open your private ledger.</p>
+<form id="passForm" hidden><label class="field">DayBook password<input type="password" id="pw" autocomplete="current-password" required maxlength="256"></label><button class="primary">Sign in</button></form>
+<div id="deviceBlock" hidden><hr class="rule" id="methodRule"><button id="device">Use Touch ID or Mac password</button></div>
+</div>
+<div id="magic" hidden><p>Use this one-time link to open your private ledger.</p><button class="primary" id="redeem">Use sign-in link</button></div>
+<div id="security" hidden>
+<p>Manage access to your private ledger.</p>
+<details id="passwordDetails"><summary id="passwordTitle">Set a DayBook password</summary>
+<form id="setPass"><label class="field">New password<input id="newPw" type="password" autocomplete="new-password" required minlength="10" maxlength="256"></label>
+<label class="field">Repeat password<input id="repeatPw" type="password" autocomplete="new-password" required></label><small>Choose at least 10 characters.</small><button class="primary">Save password</button></form></details>
+<details><summary>Create a one-time sign-in link</summary><div class="stack"><p>The link expires in five minutes. Anyone with the link and access to this DayBook address can use it once.</p>
+<label class="field">Open on<select id="target"><option value="here">This address</option><option value="paired" id="meshOption" hidden>Paired private-network device</option></select></label><button id="makeLink">Create link</button>
+<label class="field" id="linkResult" hidden>One-time link<input id="linkText" readonly></label><button id="copy" hidden>Copy link</button></div></details>
+<hr class="rule"><button id="logout">Log out</button><a class="button" id="back" href="/">Open DayBook</a>
+</div>
+<p id="message" role="status" aria-live="polite"></p></section></main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+try {
+  const savedTheme = localStorage.getItem("mp-theme");
+  if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+} catch {}
+const fragment = new URLSearchParams(location.hash.slice(1));
+const token = fragment.get("signin");
+if (token) history.replaceState(null, "", location.pathname);
+window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
+const message = text => { el("message").textContent = text; };
+async function call(action, body) {
+  const options = body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)};
+  const response = await fetch("/api/auth/"+action, options);
+  const result = await response.json();
+  if (response.ok === false) throw new Error(result.error || "DayBook could not finish sign-in.");
+  return result;
+}
+async function run(button, callback) {
+  button.disabled=true; message("");
+  try { await callback(); } catch (error) { message(error.message); } finally { button.disabled=false; }
+}
+async function start() {
+  const state=await call("status");
+  if (token) { el("magic").hidden=false; return; }
+  if (state.signed_in && location.pathname === "/security") {
+    document.title="DayBook · Sign-in settings"; el("title").textContent="Sign-in settings";
+    el("security").hidden=false; el("meshOption").hidden=state.paired===false;
+    el("passwordTitle").textContent=state.password ? "Change DayBook password" : "Set a DayBook password";
+    if (state.password===false) el("passwordDetails").open=true;
+    return;
+  }
+  if (state.signed_in) { location.replace("/"); return; }
+  el("login").hidden=false; el("passForm").hidden=state.password===false; el("deviceBlock").hidden=state.device===false; el("methodRule").hidden=state.password===false;
+  el("device").classList.toggle("primary", state.password===false);
+  if (state.password===false) el("intro").textContent=state.device ? "Unlock with your Mac to open DayBook and set up a password." : "Open DayBook on the host computer to set up a password, or use a one-time link from its owner.";
+}
+el("device").onclick=e=>run(e.currentTarget,async()=>{message("Confirm the sign-in on your Mac."); await call("device",{}); location.replace(location.pathname==="/security"?"/security":"/");});
+el("passForm").onsubmit=e=>{e.preventDefault();run(e.submitter, async()=>{await call("password",{password:el("pw").value});location.replace(location.pathname==="/security"?"/security":"/");});};
+el("redeem").onclick=e=>run(e.currentTarget,async()=>{await call("redeem",{token});location.replace("/");});
+el("logout").onclick=e=>run(e.currentTarget,async()=>{await call("logout",{});try { localStorage.setItem("daybook-signed-out",String(Date.now())); } catch {} location.replace("/");});
+el("setPass").onsubmit=e=>{e.preventDefault();run(e.submitter, async()=>{
+  if (el("newPw").value!==el("repeatPw").value) throw new Error("The two passwords differ.");
+  await call("set-password",{password:el("newPw").value});el("setPass").reset();el("passwordDetails").open=false;el("passwordTitle").textContent="Change DayBook password";message("Password saved.");
+});};
+el("makeLink").onclick=e=>run(e.currentTarget,async()=>{const r=await call("link",{target:el("target").value});el("linkText").value=r.url;el("linkResult").hidden=false;el("copy").hidden=false;});
+el("copy").onclick=e=>run(e.currentTarget,async()=>{el("linkText").select();if (navigator.clipboard) {await navigator.clipboard.writeText(el("linkText").value);message("Link copied.");} else {message("Link selected. Use Copy on your device.");}});
+start().catch(e=>message(e.message));
+</script></body></html>

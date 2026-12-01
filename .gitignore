@@ -1,0 +1,8 @@
+# Personal data never lives in this repo
+*.sqlite3
+*.db
+__pycache__/
+*.pyc
+.DS_Store
+data/
+dist/
